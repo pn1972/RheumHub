@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RheumHub — Clinical Workstation for Rheumatologists</title>
+  <meta name="description" content="เว็บแอปสำหรับแพทย์รูมาโตโลยี: เกณฑ์การวินิจฉัยและจำแนกโรค, เครื่องคำนวณ Disease Activity / Severity / Damage และอัปเดตงานวิจัยรายวันพร้อมลิงก์ต้นทาง" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar (Desktop) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="8" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M14 5.5c2.2 0 4 1.6 4 3.6 0 1.3-.8 2.4-1.8 3.2.9.6 1.8 1.5 2.4 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 22.5c-2.2 0-4-1.6-4-3.6 0-1.3.8-2.4 1.8-3.2-.9-.6-1.8-1.5-2.4-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="3.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RheumHub</span>
+          <span class="brand-sub">Clinical Workstation</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="nav_dashboard">หน้าแรก</span>
+        </button>
+        <button class="nav-item" data-view="criteria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="nav_criteria">เกณฑ์การวินิจฉัย</span>
+          <span class="nav-badge" id="badge-criteria-count">19</span>
+        </button>
+        <button class="nav-item" data-view="calculators">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <span data-i18n="nav_calculators">เครื่องคำนวณ</span>
+          <span class="nav-badge" id="badge-calc-count">22</span>
+        </button>
+        <button class="nav-item" data-view="updates">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          <span data-i18n="nav_updates">อัปเดตความรู้ใหม่</span>
+          <span class="nav-badge live-dot-badge" id="badge-updates-count">NEW</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span data-i18n="nav_saved">ที่บันทึกไว้ &amp; ประวัติ</span>
+          <span class="nav-badge subtle" id="badge-saved-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-status" id="sync-status">
+          <span class="status-dot"></span>
+          <span id="sync-status-text">Ready</span>
+        </div>
+        <p class="disclaimer-mini">
+          <span data-i18n="disclaimer_short">เพื่อการตัดสินใจทางคลินิกของแพทย์เท่านั้น ไม่ใช่คำแนะนำสำหรับผู้ป่วยโดยตรง</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="brand-name-sm">RheumHub</span>
+          </div>
+          <button class="search-trigger" id="search-trigger" type="button" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="search-placeholder" data-i18n="search_placeholder">ค้นหาโรค, เกณฑ์, เครื่องคำนวณ, หรือบทความ...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-pill-btn" id="lang-toggle" type="button" title="Toggle Language">
+            <span id="lang-label">TH/EN</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle Dark Mode" title="สลับโหมดสว่าง/มืด">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="content" id="main-content" tabindex="-1"></main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <span><strong>RheumHub</strong> — Evidence-based Rheumatology Reference</span>
+          <span class="footer-sep">•</span>
+          <span data-i18n="footer_disclaimer">ข้อควรระวัง: เกณฑ์จำแนกโรค (Classification criteria) ออกแบบมาเพื่อการวิจัย ไม่ควรใช้แทนการวินิจฉัยทางคลินิกโดยแพทย์</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bottom-nav-item active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>หน้าแรก</span>
+    </button>
+    <button class="bottom-nav-item" data-view="criteria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>เกณฑ์</span>
+    </button>
+    <button class="bottom-nav-item" data-view="calculators">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+      <span>คำนวณ</span>
+    </button>
+    <button class="bottom-nav-item" data-view="updates">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg>
+      <span>อัปเดต</span>
+    </button>
+    <button class="bottom-nav-item" data-view="saved">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>บันทึก</span>
+    </button>
+  </nav>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop hidden" id="search-modal" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="search-dialog">
+      <div class="search-dialog-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="global-search-input" placeholder="พิมพ์ชื่อโรค, เกณฑ์, สูตรคำนวณ เช่น SLE, DAS28, GPA, Gout..." autocomplete="off" />
+        <button class="btn-ghost-sm" id="search-modal-close" type="button">Esc</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Detail Modal (Abstract / Joint Map / Info) -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="detail-dialog">
+      <div class="detail-dialog-head">
+        <h3 id="detail-modal-title"></h3>
+        <button class="icon-btn-sm" id="detail-modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="detail-dialog-body" id="detail-modal-body"></div>
+      <div class="detail-dialog-foot" id="detail-modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

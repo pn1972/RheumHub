@@ -1,0 +1,35 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".*",
+      ".*/**",
+      "**/node_modules/**",
+      "server.py",
+      "run_daily_sync.py",
+      "setup_morning_sync.ps1",
+      "start.bat",
+      "scripts/**",
+      "netlify.toml",
+      "_headers",
+      "__pycache__/**",
+      "README.md"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        ]
+      },
+      {
+        "source": "data/daily_feed.json",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=300" }
+        ]
+      }
+    ]
+  }
+}
