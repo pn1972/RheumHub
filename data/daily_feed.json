@@ -1,8 +1,24 @@
 {
-  "fetchedAt": "2026-12-22T05:03:56.845965+00:00",
+  "fetchedAt": "2026-12-23T04:20:54.036022+00:00",
   "source": "PubMed E-utilities (Daily Digest)",
   "days": 30,
   "items": [
+    {
+      "id": "pmid_43226766",
+      "type": "article",
+      "topic": "Other",
+      "title": "Clonal hematopoiesis is associated with cardiac involvement in adult Familial Mediterranean Fever with atypical manifestations",
+      "authors": "Mertz P, Kosmider O, Rossignol J, Savey L, et al.",
+      "journal": "Rheumatology (Oxford, England)",
+      "date": "2026-12-22",
+      "doi": "10.1093/rheumatology/keag682",
+      "pmid": "43226766",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43226766/",
+      "summary": "CH was identified in 23 of 51 patients (45%), mainly involving DNMT3A and TET2. Atypical manifestations were more frequent in FMF/CH+ patients (52.2% vs 10.7%; p = 0.002; odds ratio 9.09, 95% confidence interval 2.13-38.77). Pericarditis occurred exclusively in CH-positive patients (6/23, 26%; risk difference 26.1%, 95% confidence…",
+      "implication": "In adults with atypical or destabilized FMF, CH is strongly associated with severe manifestations, particularly cardiac involvement, supporting its role as a disease-modifying second hit. CH testing may be considered in patients…",
+      "abstract": "OBJECTIVES: To determine whether clonal hematopoiesis (CH) is associated with severe or atypical manifestations, particularly cardiac involvement, in adult patients with familial Mediterranean fever (FMF) presenting with destabilized disease.\nMETHODS: We conducted a prospective study using targeted sequencing of 45 myeloid genes in 51 adult FMF patients with new inflammatory manifestations, complications, or disease destabilization despite treatment adherence. CH was defined as somatic mutations with a variant allele fraction of 1% or more. Clinical and biological features were compared between CH-positive and CH-negative patients.\nRESULTS: CH was identified in 23 of 51 patients (45%), mainly involving DNMT3A and TET2. Atypical manifestations were more frequent in FMF/CH+ patients (52.2% vs 10.7%; p = 0.002; odds ratio 9.09, 95% confidence interval 2.13-38.77). Pericarditis occurred exclusively in CH-positive patients (6/23, 26%; risk difference 26.1%, 95% confidence interval 8.1-44.0), including three cases of tamponade. These associations remained significant in sensitivity analyses restricted to conventional CHIP criteria (VAF≥2% and/or canonical driver genes).\nCONCLUSIONS: In adults with atypical or destabilized FMF, CH is strongly associated with severe manifestations, particularly cardiac involvement, supporting its role as a disease-modifying second hit. CH testing may be considered in patients presenting with new-onset cardiac symptoms such as pericarditis, primarily to guide closer monitoring, as its role in guiding treatment escalation remains to be explored in prospective studies.",
+      "isLive": true
+    },
     {
       "id": "pmid_43223727",
       "type": "article",
@@ -369,22 +385,6 @@
       "summary": "Type I interferons (IFN-I) are pleiotropic cytokines that have emerged as important mediators of immune regulation and tissue pathology in rheumatic and musculoskeletal diseases (RMDs).",
       "implication": "This review comprehensively summarises current understanding of the sources, regulation and tissue-resident structural cellular effects of IFN-I in RMDs, discusses emerging IFN-I-based biomarkers and therapeutic approaches, and…",
       "abstract": "Type I interferons (IFN-I) are pleiotropic cytokines that have emerged as important mediators of immune regulation and tissue pathology in rheumatic and musculoskeletal diseases (RMDs). Accumulating evidence indicates that activation of the IFN-I pathway is a common feature across multiple RMDs and contributes to disease heterogeneity through cell type-specific effects on immune cells as well as tissue-resident structural cells. Advances in transcriptomic and functional assays have enabled the identification of IFN-stimulated gene expression signatures that are increasingly being explored as biomarkers for disease classification, disease activity assessment, prognosis and prediction of therapeutic responses. In parallel, therapeutic strategies targeting IFN-I production, receptor signalling and downstream pathways have advanced into clinical development, with IFN-α/β receptor blockade by anifrolumab approved for adults with moderate-to-severe systemic lupus erythematosus receiving standard therapy, although efficacy varies across diseases and patient subsets. This review comprehensively summarises current understanding of the sources, regulation and tissue-resident structural cellular effects of IFN-I in RMDs, discusses emerging IFN-I-based biomarkers and therapeutic approaches, and highlights key challenges and future directions for translating IFN-I biology into improved clinical management of RMDs.",
-      "isLive": true
-    },
-    {
-      "id": "pmid_43198995",
-      "type": "article",
-      "topic": "RA",
-      "title": "Macrophage markers folate receptor beta and mannose receptor CD206 in distinct rheumatoid arthritis synovial pathotypes: implications for molecular imaging approaches",
-      "authors": "Steinz MM, van der Krogt JMA, Ezdoglian A, Mantel E, et al.",
-      "journal": "RMD open",
-      "date": "2026-12-16",
-      "doi": "10.1136/rmdopen-2026-007415",
-      "pmid": "43198995",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43198995/",
-      "summary": "FRβ and CD206 expression was higher in diffuse-myeloid than in fibroid/pauci-immune ST (p<0.01), with a trend towards higher expression in diffuse-myeloid versus lympho-myeloid. FRβ-CD68 and CD206-CD68 expression were positively associated in diffuse-myeloid (β=0.19 for FRβ-CD68; β=0.33 for CD206-CD68; p<0.001) and lympho-myeloid ST…",
-      "implication": "FRβ and CD206 are differentially expressed in diffuse-myeloid compared with lympho-myeloid and fibroid/pauci-immune ST providing a biological rationale for using them as potential PET imaging markers for distinguishing RA ST pathotypes.",
-      "abstract": "OBJECTIVE: Positron emission tomography (PET) enhanced knowledge of synovitis and synovial macrophage infiltration in rheumatoid arthritis (RA). Macrophage markers folate receptor beta (FRβ) and mannose receptor (CD206) are potential PET imaging targets for RA synovial pathotype differentiation. Therefore, FRβ and CD206 expression were analysed in synovial tissue (ST) from 25 patients with active RA classified into pathotypes diffuse-myeloid (n=8), lympho-myeloid (n=8) or fibroid/pauci-immune (n=9).\nMETHODS: Pathotyping was achieved by CD138, CD20, CD3 and CD68 immunohistochemistry staining. Immunofluorescence (confocal) imaging was used to assess FRβ, CD206 and CD68 expression, with their associations analysed using linear mixed-effects analysis.\nRESULTS: FRβ and CD206 expression was higher in diffuse-myeloid than in fibroid/pauci-immune ST (p<0.01), with a trend towards higher expression in diffuse-myeloid versus lympho-myeloid. FRβ-CD68 and CD206-CD68 expression were positively associated in diffuse-myeloid (β=0.19 for FRβ-CD68; β=0.33 for CD206-CD68; p<0.001) and lympho-myeloid ST (β=0.30 for FRβ-CD68; β=0.35 for CD206-CD68; p<0.001). The FRβ-CD206 association in diffuse-myeloid and lympho-myeloid ST was significant (β=1.32; β=0.58, respectively; p<0.001) and different between both pathotypes (pathotype interaction, p<0.001). Whole-biopsy imaging showed 30%-35% FRβ-positive and/or CD206-positive macrophages in the ST lining layer, with little difference between diffuse-myeloid and lympho-myeloid pathotypes. The sublining layer had a similar distribution of cells positive for either marker, containing 73%-74% non-macrophages.\nCONCLUSION: FRβ and CD206 are differentially expressed in diffuse-myeloid compared with lympho-myeloid and fibroid/pauci-immune ST providing a biological rationale for using them as potential PET imaging markers for distinguishing RA ST pathotypes.",
       "isLive": true
     },
     {
