@@ -1,8 +1,24 @@
 {
-  "fetchedAt": "2026-12-23T04:20:54.036022+00:00",
+  "fetchedAt": "2026-12-24T04:28:34.956422+00:00",
   "source": "PubMed E-utilities (Daily Digest)",
   "days": 30,
   "items": [
+    {
+      "id": "pmid_43228688",
+      "type": "article",
+      "topic": "SLE",
+      "title": "Deacetylation of STING by HDAC8 ameliorates adverse pregnancy outcomes in systemic lupus erythematosus",
+      "authors": "Li H, Hu H, Guo J, Zeng Q, et al.",
+      "journal": "Annals of the rheumatic diseases",
+      "date": "2026-12-22",
+      "doi": "10.1016/j.ard.2026.11.001",
+      "pmid": "43228688",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43228688/",
+      "summary": "SPs were associated with increased STING protein abundance and enhanced IFN-I signalling. Reduced HDAC8 expression was associated with increased STING acetylation in SP, while STING acetylation increased progressively during SP. Mechanistically, HDAC8 deacetylated mouse STING at K275 and human STING at K289, which are…",
+      "implication": "HDAC8 restrains STING-mediated IFN-I signalling and may represent a therapeutic target in SLE-associated pregnancy.",
+      "abstract": "OBJECTIVES: Systemic lupus erythematosus (SLE) predominantly affects women with childbearing age and is associated with an increased risk of adverse pregnancy outcomes. We investigate the regulation of stimulator of interferon genes (STING) by histone deacetylase 8 (HDAC8) and its potential contribution to type I interferon (IFN-I)-associated inflammation during SLE pregnancy (SP).\nMETHODS: We performed single-cell RNA sequencing and bulk transcriptomic analyses of placentas and peripheral blood mononuclear cells from pregnant women with SLE. The HDAC8-STING axis was investigated using genetic and gain-of-function approaches in pristane-induced lupus (PIL) mice, together with biochemical analyses of STING acetylation, ubiquitination, protein stability, and autophagic degradation.\nRESULTS: SPs were associated with increased STING protein abundance and enhanced IFN-I signalling. Reduced HDAC8 expression was associated with increased STING acetylation in SP, while STING acetylation increased progressively during SP. Mechanistically, HDAC8 deacetylated mouse STING at K275 and human STING at K289, which are species-specific. Our data further support a model in which HDAC8-mediated deacetylation facilitates STING ubiquitination and subsequent selective autophagic degradation. Genetic deletion of Sting or overexpression of Hdac8 reduced IFN-I-associated immune abnormalities and improved pregnancy outcomes in PIL mice.\nCONCLUSIONS: HDAC8 restrains STING-mediated IFN-I signalling and may represent a therapeutic target in SLE-associated pregnancy.",
+      "isLive": true
+    },
     {
       "id": "pmid_43226766",
       "type": "article",
@@ -372,38 +388,6 @@
       "isLive": true
     },
     {
-      "id": "pmid_43198996",
-      "type": "review",
-      "topic": "SLE",
-      "title": "Type I interferon in rheumatic and musculoskeletal diseases",
-      "authors": "Zheng Y, Greenblatt MB, Morse KW",
-      "journal": "RMD open",
-      "date": "2026-12-16",
-      "doi": "10.1136/rmdopen-2026-007002",
-      "pmid": "43198996",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43198996/",
-      "summary": "Type I interferons (IFN-I) are pleiotropic cytokines that have emerged as important mediators of immune regulation and tissue pathology in rheumatic and musculoskeletal diseases (RMDs).",
-      "implication": "This review comprehensively summarises current understanding of the sources, regulation and tissue-resident structural cellular effects of IFN-I in RMDs, discusses emerging IFN-I-based biomarkers and therapeutic approaches, and…",
-      "abstract": "Type I interferons (IFN-I) are pleiotropic cytokines that have emerged as important mediators of immune regulation and tissue pathology in rheumatic and musculoskeletal diseases (RMDs). Accumulating evidence indicates that activation of the IFN-I pathway is a common feature across multiple RMDs and contributes to disease heterogeneity through cell type-specific effects on immune cells as well as tissue-resident structural cells. Advances in transcriptomic and functional assays have enabled the identification of IFN-stimulated gene expression signatures that are increasingly being explored as biomarkers for disease classification, disease activity assessment, prognosis and prediction of therapeutic responses. In parallel, therapeutic strategies targeting IFN-I production, receptor signalling and downstream pathways have advanced into clinical development, with IFN-α/β receptor blockade by anifrolumab approved for adults with moderate-to-severe systemic lupus erythematosus receiving standard therapy, although efficacy varies across diseases and patient subsets. This review comprehensively summarises current understanding of the sources, regulation and tissue-resident structural cellular effects of IFN-I in RMDs, discusses emerging IFN-I-based biomarkers and therapeutic approaches, and highlights key challenges and future directions for translating IFN-I biology into improved clinical management of RMDs.",
-      "isLive": true
-    },
-    {
-      "id": "pmid_43198997",
-      "type": "review",
-      "topic": "Other",
-      "title": "Do try this at home: a practical primer on local large language models for rheumatologists",
-      "authors": "Venerito V, Lopalco G, Beric P, Iannone F, et al.",
-      "journal": "RMD open",
-      "date": "2026-12-14",
-      "doi": "10.1136/rmdopen-2026-007743",
-      "pmid": "43198997",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43198997/",
-      "summary": "Large language models (LLMs) are increasingly used in clinical practice to retrieve guideline-based recommendations, answer point-of-care questions, draft documentation and support patient communication.",
-      "implication": "Within these constraints, they provide an effective and privacy-conscious means, at minimal marginal cost, of deploying generative AI responsibly.",
-      "abstract": "Large language models (LLMs) are increasingly used in clinical practice to retrieve guideline-based recommendations, answer point-of-care questions, draft documentation and support patient communication. Much of this use involves consumer cloud chatbots, where every prompt is transmitted to servers outside the clinician's institution. Clinical text raises concerns under the General Data Protection Regulation and professional secrecy, while the European Union Artificial Intelligence Act adds transparency duties for providers and deployers. The distinction between generic and sensitive text is often unclear, particularly with 'shadow artificial intelligence (AI)', the use of non-approved public tools. Deidentified data may remain protected where reidentification is possible. A credible alternative has emerged: open-weight models, whose parameters are published for download, now run on a clinician's own computer or an institutional server, keeping clinical text under the clinician's control. We consider the ethical and regulatory case for local deployment, then practical routes with rheumatology examples. For individuals, these include LM Studio, Ollama and Apple's MLX. For departments, they include an institutional inference server with vLLM or Ollama behind a web front end. We explain how hardware and model characteristics determine whether a model runs locally and how fast, with rules of thumb for memory. For heavier workloads, we examine hourly graphics processing unit (GPU) rental and zero-data-retention agreements with commercial providers. We discuss pitfalls, including hallucination, sycophancy and automation bias, and model controls. Local LLMs remain general-purpose tools, and their outputs require verification. Within these constraints, they provide an effective and privacy-conscious means, at minimal marginal cost, of deploying generative AI responsibly.",
-      "isLive": true
-    },
-    {
       "id": "pmid_43211425",
       "type": "trial",
       "topic": "Other",
@@ -433,6 +417,22 @@
       "summary": "The three illness narratives illustrate different ways of navigating diagonistic uncertainty and becoming a patient in specialized outpatient care. Across the narratives, uncertainty and biomedical ambiguity constrained the participants' feeling of entitlement to ask questions, express emotions, and understand their role in…",
       "implication": "Diagnostic uncertainty in autoimmune rheumatic diseases is not solely about assessing the meaning of symptoms and interpretation of test result, but is also relational, epistemological, and existential. Paying attention to patients'…",
       "abstract": "BACKGROUND: People undergoing assessment for suspected complex autoimmune rheumatic diseases, such as Rheumatoid Arthritis with lung involvement, Systemic Lupus Erythematosus, or Systemic Sclerosis often experience fluctuating symptoms, unclear links between their symptoms and test results, and prolonged diagnostic uncertainty. This uncertainty may put them in vulnerable situations, influencing how they engage with clinicians and what they feel able and entitled to bring up in clinical encounters. This study explores how newly referred individuals make meaning of becoming patients during unfolding diagnostic assessment for autoimmune rheumatic diseases. The study focuses on their sense of entitlement to contribute (legitimacy), and their capacities and opportunities to interact within clinical encounters (agency) over the course of diagnostic assessment as expressed in their illness narratives.\nMETHODS: This longitudinal, narrative ethnographic study followed three newly referred individuals undergoing prolonged diagnostic assessment at rheumatology and respiratory outpatient clinics at a Danish university hospital. The first author shadowed participants during clinical encounters and engaged them in informal dialogues and interviews. The illness narratives were co-constructed through these exchanges and analyzed using dialogical narrative analysis.\nRESULTS: The three illness narratives illustrate different ways of navigating diagonistic uncertainty and becoming a patient in specialized outpatient care. Across the narratives, uncertainty and biomedical ambiguity constrained the participants' feeling of entitlement to ask questions, express emotions, and understand their role in decision-making, and challenged their meaning-making of bodily experiences. Agency emerged dialogically when the participants experienced recognition, transparency, and support in clinical encounters, enabling them to better navigate complex diagnostic assessment.\nCONCLUSION: Diagnostic uncertainty in autoimmune rheumatic diseases is not solely about assessing the meaning of symptoms and interpretation of test result, but is also relational, epistemological, and existential. Paying attention to patients' experiential knowledge, the different meanings of uncertainty, and communicative transparency may strengthen patients' meaning-making and, in turn, their legitimacy and agency in prolonged diagnostic trajectories.",
+      "isLive": true
+    },
+    {
+      "id": "pmid_43227788",
+      "type": "article",
+      "topic": "Vasculitis",
+      "title": "Reliability and content validity of a definition of severe active granulomatosis with polyangiitis and microscopic polyangiitis",
+      "authors": "Merkel PA, Alvarez L, Brant E, Cortazar F, et al.",
+      "journal": "Seminars in arthritis and rheumatism",
+      "date": "2026-12-05",
+      "doi": "10.1016/j.semarthrit.2026.153123",
+      "pmid": "43227788",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43227788/",
+      "summary": "Of 74 cases, 60 (81.1%) were categorized as \"severe\" according to the gold standard rating, and 50 (67.6%) were categorized as \"severe\" based on the definition. Inter-rater agreement of experts' clinical assessments of severity was moderate (Fleiss' kappa: 0.43 [95% confidence interval [CI]: 0.40, 0.46]). Inter-rater agreement in…",
+      "implication": "The proposed definition for severe active GPA/MPA demonstrated good content validity and reliability, yielding assessments of disease severity that paralleled expert clinical opinion across a range of clinical scenarios.",
+      "abstract": "BACKGROUND: There is no consensus on a definition of \"severe\" active granulomatosis with polyangiitis (GPA)/microscopic polyangiitis (MPA).\nMETHODS: Thirteen physicians who routinely manage GPA/MPA submitted up to 6 deidentified, patient-inspired cases across the spectrum of active disease in GPA/MPA. They then assessed all submitted cases and gave a rating of \"severe\" or \"non-severe\" active GPA/MPA to each based first on their expert clinical opinion, then based on a proposed definition of severe active GPA/MPA. The gold standard rating for each case was defined as the majority rating based on clinical opinion of all experts. Inter-rater agreement, intra-rater (cross-method) agreement, concordance, and content validity were evaluated.\nRESULTS: Of 74 cases, 60 (81.1%) were categorized as \"severe\" according to the gold standard rating, and 50 (67.6%) were categorized as \"severe\" based on the definition. Inter-rater agreement of experts' clinical assessments of severity was moderate (Fleiss' kappa: 0.43 [95% confidence interval [CI]: 0.40, 0.46]). Inter-rater agreement in severity rating was higher when applying the definition (Fleiss' kappa: 0.61 [95% CI: 0.58, 0.63]). Intra-rater agreement was moderate (mean [standard deviation] Cohen's kappa across the 13 experts: 0.54 [0.23]). Concordance between the gold standard and definition-based ratings was 83.8%. In assessment of content validity, there was high-moderate agreement in assigning severity by clinical opinion and by the definition (Cohen's kappa: 0.59 [95% CI: 0.37, 0.80]).\nCONCLUSIONS: The proposed definition for severe active GPA/MPA demonstrated good content validity and reliability, yielding assessments of disease severity that paralleled expert clinical opinion across a range of clinical scenarios.",
       "isLive": true
     },
     {
