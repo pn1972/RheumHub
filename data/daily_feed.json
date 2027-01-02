@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T04:53:54.304891+00:00",
+  "fetchedAt": "2027-01-02T04:24:51.178428+00:00",
   "source": "PubMed E-utilities (Daily Digest)",
   "days": 30,
   "items": [
@@ -49,6 +49,38 @@
       "summary": "คลิก 'เปิดอ่านต้นทาง' เพื่อดูบทคัดย่อและรายละเอียดฉบับเต็มจากวารสาร",
       "implication": "",
       "abstract": "",
+      "isLive": true
+    },
+    {
+      "id": "pmid_43263710",
+      "type": "article",
+      "topic": "CAR-T",
+      "title": "Tissue B-cell observations and clinical outcomes following CD20×CD3 T-cell engager therapy in refractory airway-dominant ANCA-associated vasculitis",
+      "authors": "Casteleyn V, Albach F, Exner T, Henning A, et al.",
+      "journal": "Annals of the rheumatic diseases",
+      "date": "2026-12-31",
+      "doi": "10.1016/j.ard.2026.11.013",
+      "pmid": "43263710",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263710/",
+      "summary": "คลิก 'เปิดอ่านต้นทาง' เพื่อดูบทคัดย่อและรายละเอียดฉบับเต็มจากวารสาร",
+      "implication": "",
+      "abstract": "",
+      "isLive": true
+    },
+    {
+      "id": "pmid_43263582",
+      "type": "article",
+      "topic": "SSc/ILD",
+      "title": "Clinical phenotype of anti-SSA-positive systemic sclerosis with and without SSc-specific antibodies: data from the Italian SPRING-SIR registry",
+      "authors": "Moccaldi B, Binda M, De Angelis R, Bajocchi G, et al.",
+      "journal": "RMD open",
+      "date": "2026-12-31",
+      "doi": "10.1136/rmdopen-2026-007226",
+      "pmid": "43263582",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263582/",
+      "summary": "Anti-SSA antibodies were present in 206/1899 patients (11%) and were associated with overlap autoimmune rheumatic diseases (ARDs), particularly Sjögren disease (p<0.001), concomitant multiple autoantibodies (anti-U1RNP, anti-SSB, p<0.001) and pulmonary arterial hypertension (PAH) (p<0.001). Patients with concomitant anti-SSA and…",
+      "implication": "The clinical significance of anti-SSA in SSc varies according to the serological profile. Isolated anti-SSA positivity identifies a phenotype characterised by high ILD prevalence and mild skin fibrosis. These findings highlight the…",
+      "abstract": "INTRODUCTION: Anti-SSA antibodies are frequently detected in systemic sclerosis (SSc); however, their clinical significance remains unclear. We aimed to evaluate the characteristics of anti-SSA-positive patients with SSc in the multicentre Italian Systemic Sclerosis Progression Investigation (SPRING) registry.\nMETHODS: Patients with SSc or very early diagnosis of SSc enrolled in the SPRING registry were included. A cross-sectional analysis compared clinical and serological features according to anti-SSA status. The clinical associations of anti-SSA positivity were evaluated according to the presence or absence of SSc-specific autoantibodies.\nRESULTS: Anti-SSA antibodies were present in 206/1899 patients (11%) and were associated with overlap autoimmune rheumatic diseases (ARDs), particularly Sjögren disease (p<0.001), concomitant multiple autoantibodies (anti-U1RNP, anti-SSB, p<0.001) and pulmonary arterial hypertension (PAH) (p<0.001). Patients with concomitant anti-SSA and SSc-specific autoantibodies (antitopoisomerase I antibody (ATA)+/anti-SSA+, n=73; anticentromere antibody (ACA)+/anti-SSA+, n=48) showed higher rates of overlap ARDs (p<0.001) and milder skin involvement (p<0.05) than anti-SSA-negative patients. Patients with isolated anti-SSA positivity without SSc-specific antibodies (n=60) had an interstitial lung disease (ILD) prevalence and lung volumes comparable to ATA-positive patients, despite a milder skin involvement (p=0.027). Isolated anti-SSA-positive patients showed a higher prevalence of PAH than ATA+ (p=0.005) and of myositis than ACA-positive patients (p<0.001). In multivariable analysis, isolated anti-SSA was independently associated with ILD (OR 2.45, 95% CI 1.39 to 4.32).\nCONCLUSIONS: The clinical significance of anti-SSA in SSc varies according to the serological profile. Isolated anti-SSA positivity identifies a phenotype characterised by high ILD prevalence and mild skin fibrosis. These findings highlight the importance of considering the overall autoantibody profile in the clinical characterisation of patients with SSc.",
       "isLive": true
     },
     {
@@ -420,22 +452,6 @@
       "isLive": true
     },
     {
-      "id": "pmid_43212773",
-      "type": "article",
-      "topic": "RA",
-      "title": "All-cause mortality following interstitial lung disease in patients with rheumatoid arthritis treated with biologic DMARDs- a Nordic register-based study",
-      "authors": "Ikdahl E, Ljung L, Christensen IE, Michelsen B, et al.",
-      "journal": "Rheumatology (Oxford, England)",
-      "date": "2026-12-18",
-      "doi": "10.1093/rheumatology/keag702",
-      "pmid": "43212773",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43212773/",
-      "summary": "We identified 328 RA-ILD cases with 2,314 RA-comparators, and 230 population-ILD cases with 1,416 population-comparators. During 5 years, 91(27.7%), 276(11.9%), 78(33.9%) and 110(7.8%) deaths were observed among RA-ILD, RA-comparators, population-ILD and population-comparators. The RA-ILD hazard ratio (HR) (95%CI) was 2.5 (2.0, 3.2)…",
-      "implication": "ILD increased the risk of death among RA b/tsDMARD initiators and population referents. Differences in mortality may partly be explained by earlier detection of ILD in RA patients compared to population referents.",
-      "abstract": "OBJECTIVES: To assess all-cause mortality in rheumatoid arthritis (RA) patients who developed vs. did not develop interstitial lung disease (ILD) after biologic or targeted synthetic disease-modifying anti-rheumatic drugs (b/tsDMARD) initiation. Mortality was also compared between general population referents with and without ILD.\nMETHODS: RA patients initiating b/tsDMARDs were identified from rheumatology registers in five Nordic countries. Population referents were available from 4 countries. For patients and referents, ILD diagnoses were identified in National Patient and Cause of Death Registers. Four groups were identified: RA-ILD and RA comparators (matched for age, sex, time since b/tsDMARD initiation and time-period), population-ILD and matched population-comparators without ILD. Baseline was defined as ILD onset or matching date. Five-year all-cause mortality risks were compared between RA-ILD and RA-comparators and between population-ILD and population-comparators in Cox-regression models adjusted for age, sex, and also for disease activity in a subset of RA patients.\nRESULTS: We identified 328 RA-ILD cases with 2,314 RA-comparators, and 230 population-ILD cases with 1,416 population-comparators. During 5 years, 91(27.7%), 276(11.9%), 78(33.9%) and 110(7.8%) deaths were observed among RA-ILD, RA-comparators, population-ILD and population-comparators. The RA-ILD hazard ratio (HR) (95%CI) was 2.5 (2.0, 3.2) vs. RA comparators and population-ILD HR was 7.8 (5.8, 10.7) vs. general population referents in adjusted Cox-regression models. All-cause mortality of RA-ILD was not modified by disease activity.\nCONCLUSION: ILD increased the risk of death among RA b/tsDMARD initiators and population referents. Differences in mortality may partly be explained by earlier detection of ILD in RA patients compared to population referents.",
-      "isLive": true
-    },
-    {
       "id": "pmid_43233948",
       "type": "article",
       "topic": "SSc/ILD",
@@ -465,22 +481,6 @@
       "summary": "Of 74 cases, 60 (81.1%) were categorized as \"severe\" according to the gold standard rating, and 50 (67.6%) were categorized as \"severe\" based on the definition. Inter-rater agreement of experts' clinical assessments of severity was moderate (Fleiss' kappa: 0.43 [95% confidence interval [CI]: 0.40, 0.46]). Inter-rater agreement in…",
       "implication": "The proposed definition for severe active GPA/MPA demonstrated good content validity and reliability, yielding assessments of disease severity that paralleled expert clinical opinion across a range of clinical scenarios.",
       "abstract": "BACKGROUND: There is no consensus on a definition of \"severe\" active granulomatosis with polyangiitis (GPA)/microscopic polyangiitis (MPA).\nMETHODS: Thirteen physicians who routinely manage GPA/MPA submitted up to 6 deidentified, patient-inspired cases across the spectrum of active disease in GPA/MPA. They then assessed all submitted cases and gave a rating of \"severe\" or \"non-severe\" active GPA/MPA to each based first on their expert clinical opinion, then based on a proposed definition of severe active GPA/MPA. The gold standard rating for each case was defined as the majority rating based on clinical opinion of all experts. Inter-rater agreement, intra-rater (cross-method) agreement, concordance, and content validity were evaluated.\nRESULTS: Of 74 cases, 60 (81.1%) were categorized as \"severe\" according to the gold standard rating, and 50 (67.6%) were categorized as \"severe\" based on the definition. Inter-rater agreement of experts' clinical assessments of severity was moderate (Fleiss' kappa: 0.43 [95% confidence interval [CI]: 0.40, 0.46]). Inter-rater agreement in severity rating was higher when applying the definition (Fleiss' kappa: 0.61 [95% CI: 0.58, 0.63]). Intra-rater agreement was moderate (mean [standard deviation] Cohen's kappa across the 13 experts: 0.54 [0.23]). Concordance between the gold standard and definition-based ratings was 83.8%. In assessment of content validity, there was high-moderate agreement in assigning severity by clinical opinion and by the definition (Cohen's kappa: 0.59 [95% CI: 0.37, 0.80]).\nCONCLUSIONS: The proposed definition for severe active GPA/MPA demonstrated good content validity and reliability, yielding assessments of disease severity that paralleled expert clinical opinion across a range of clinical scenarios.",
-      "isLive": true
-    },
-    {
-      "id": "pmid_43226766",
-      "type": "article",
-      "topic": "Other",
-      "title": "Clonal haematopoiesis is associated with cardiac involvement in adult familial Mediterranean fever with atypical manifestations",
-      "authors": "Mertz P, Kosmider O, Rossignol J, Savey L, et al.",
-      "journal": "Rheumatology (Oxford, England)",
-      "date": "2026-12-02",
-      "doi": "10.1093/rheumatology/keag682",
-      "pmid": "43226766",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43226766/",
-      "summary": "CH was identified in 23 of 51 patients (45%), mainly involving DNMT3A and TET2. Atypical manifestations were more frequent in FMF/CH+ patients (52.2% vs. 10.7%; P = 0.002; odds ratio 9.09, 95% confidence interval 2.13-38.77). Pericarditis occurred exclusively in CH-positive patients (6/23, 26%; risk difference 26.1%, 95% confidence…",
-      "implication": "In adults with atypical or destabilized FMF, CH is strongly associated with severe manifestations, particularly cardiac involvement, supporting its role as a disease-modifying second hit. CH testing may be considered in patients…",
-      "abstract": "OBJECTIVES: To determine whether clonal haematopoiesis (CH) is associated with severe or atypical manifestations, particularly cardiac involvement, in adult patients with FMF presenting with destabilized disease.\nMETHODS: We conducted a prospective study using targeted sequencing of 45 myeloid genes in 51 adult FMF patients with new inflammatory manifestations, complications, or disease destabilization despite treatment adherence. CH was defined as somatic mutations with a variant allele fraction of 1% or more. Clinical and biological features were compared between CH-positive and CH-negative patients.\nRESULTS: CH was identified in 23 of 51 patients (45%), mainly involving DNMT3A and TET2. Atypical manifestations were more frequent in FMF/CH+ patients (52.2% vs. 10.7%; P = 0.002; odds ratio 9.09, 95% confidence interval 2.13-38.77). Pericarditis occurred exclusively in CH-positive patients (6/23, 26%; risk difference 26.1%, 95% confidence interval 8.1-44.0), including three cases of tamponade. These associations remained significant in sensitivity analyses restricted to conventional CHIP criteria (variant allele fraction ≥2% and/or canonical driver genes).\nCONCLUSION: In adults with atypical or destabilized FMF, CH is strongly associated with severe manifestations, particularly cardiac involvement, supporting its role as a disease-modifying second hit. CH testing may be considered in patients presenting with new-onset cardiac symptoms such as pericarditis, primarily to guide closer monitoring, as its role in guiding treatment escalation remains to be explored in prospective studies.",
       "isLive": true
     }
   ]
