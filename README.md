@@ -5,6 +5,7 @@
 ## ฟังก์ชันหลัก
 1. **Diagnostic & Classification Criteria (19 ชุด)** — คำนวณคะแนนสด บังคับ Entry gate, Sufficiency rule, Domain mutual exclusivity และ Exclusion criteria พร้อมปุ่มคัดลอกสรุปสำหรับ EMR:
    - RA (2010), SLE (2019), axSpA (2009 ASAS), **AS (Modified New York 1984)**, PsA (2006 CASPAR), Gout (2015), SSc (2013), IIM/Myositis (2017 — logistic regression probability), Primary Sjögren's (2016), APS (2023), GPA/MPA/EGPA (2022), GCA (2022), Takayasu (2022), **Behçet's (ICBD 2014)**, PMR (2012), AOSD (Yamaguchi), Fibromyalgia (2016).
+   - **เพิ่มเกณฑ์ใหม่ในอนาคตได้เอง (Criteria Builder + Import/Export JSON):** กด **"+ เพิ่มเกณฑ์ใหม่"** ในหน้าเกณฑ์ หรือ **"คัดลอกเป็นแม่แบบ"** จากเกณฑ์เดิมเพื่อสร้างเวอร์ชันใหม่ได้ทันที รองรับ Entry gate, Sufficiency criterion, Exclusions, Radio/Checkbox domains, คะแนนติดลบ, Clinical pearl และ Reference (บันทึกในเบราว์เซอร์ หรือ Export/วาง JSON ใน `data/custom_criteria.json` บน GitHub เพื่อให้ทุกคนใช้งานถาวร)
 2. **Rheumatology Calculators (22 เครื่องมือ)** — แบ่งตามหมวด:
    - *Disease Activity:* DAS28-ESR/CRP (พร้อมแผนผัง 28 ข้อแบบคลิกได้), CDAI/SDAI + Boolean 2.0 Remission, BASDAI, ASDAS-CRP/ESR (รองรับกฎ CRP <2→2), DAPSA, **PASDAS (GRAPPA/GRACE)**, SLEDAI-2K (ครบ 24 รายการ), **SELENA-SLEDAI / SLEDAI-2K Flare Index (SFI)**, **BILAG-2004 (9 ระบบ A–E)**, BVAS v3 (system ceiling), ESSDAI (12 domains).
    - *Severity & Function:* mRSS (17 ตำแหน่ง), HAQ-DI (ปรับ assistive device อัตโนมัติ), PASI, **Five-Factor Score (FFS 2009)**, **HScore (Reactive HLH/MAS — Fardet 2014)**, CKD-EPI 2021 eGFR & Gout SUA Target.

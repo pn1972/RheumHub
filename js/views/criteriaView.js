@@ -1,4 +1,12 @@
-import { CRITERIA_CATEGORIES, CRITERIA_LIST, evaluateCriteria } from '../data/criteria.js';
+import { CRITERIA_CATEGORIES, evaluateCriteria } from '../data/criteria.js';
+import {
+  getAllCriteria,
+  getCriteriaById,
+  getLocalCustomCriteria,
+  deleteCustomCriteria,
+  criteriaToExportObject,
+} from '../data/criteriaStore.js';
+import { openImportCriteriaModal, downloadJSONFile } from './criteriaBuilderView.js';
 import { esc, store, copyText, toast, ICONS } from '../utils.js';
 
 let activeCategory = 'all';
@@ -20,8 +28,10 @@ function getState(crit) {
 }
 
 export function renderCriteriaList(container, navigate) {
+  const allCriteria = getAllCriteria();
+  const localCustom = getLocalCustomCriteria();
   const q = searchQuery.trim().toLowerCase();
-  const filtered = CRITERIA_LIST.filter(c => {
+  const filtered = allCriteria.filter(c => {
     if (activeCategory !== 'all' && c.category !== activeCategory) return false;
     if (!q) return true;
     return (c.title + ' ' + c.disease + ' ' + c.summary + ' ' + c.shortTitle).toLowerCase().includes(q);
@@ -31,9 +41,14 @@ export function renderCriteriaList(container, navigate) {
     <div class="page-header">
       <div>
         <h1 class="page-title">เกณฑ์การวินิจฉัยและจำแนกโรค</h1>
-        <p class="page-subtitle">Diagnostic &amp; Classification Criteria ทางรูมาโตโลยี ${CRITERIA_LIST.length} ชุด คำนวณคะแนนสดพร้อมกฎ domain และ entry gate</p>
+        <p class="page-subtitle">Diagnostic &amp; Classification Criteria ทางรูมาโตโลยี ${allCriteria.length} ชุด${localCustom.length ? ` (รวมเกณฑ์ที่เพิ่มเอง ${localCustom.length} ชุด)` : ''} คำนวณคะแนนสดพร้อมกฎ domain และ entry gate</p>
       </div>
-      <input type="search" class="inline-input" id="crit-filter-input" placeholder="กรองชื่อโรค เช่น SLE, GPA, Gout..." value="${esc(searchQuery)}" style="min-width:240px;" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="search" class="inline-input" id="crit-filter-input" placeholder="กรองชื่อโรค เช่น SLE, GPA, Gout..." value="${esc(searchQuery)}" style="min-width:210px;" />
+        <button class="btn btn-secondary btn-sm" id="btn-import-crit">Import JSON</button>
+        ${localCustom.length ? `<button class="btn btn-secondary btn-sm" id="btn-export-custom">Export Custom (${localCustom.length})</button>` : ''}
+        <button class="btn btn-primary btn-sm" id="btn-new-crit">+ เพิ่มเกณฑ์ใหม่</button>
+      </div>
     </div>
 
     <div class="filter-bar">
@@ -45,23 +60,25 @@ export function renderCriteriaList(container, navigate) {
     ${filtered.length === 0 ? `
       <div class="empty-state">
         <h4>ไม่พบเกณฑ์ที่ตรงกับคำค้น</h4>
-        <p>ลองล้างคำค้นหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+        <p>ลองล้างคำค้น, เลือกหมวดหมู่ "ทั้งหมด" หรือกด "+ เพิ่มเกณฑ์ใหม่" เพื่อสร้างเกณฑ์จากบทความที่ตีพิมพ์ใหม่</p>
       </div>
     ` : `
       <div class="grid-3">
         ${filtered.map(c => {
           const pinned = store.isPinned('crit:' + c.id);
           return `
-            <article class="card card-interactive tool-card" data-open-crit="${c.id}">
+            <article class="card card-interactive tool-card" data-open-crit="${esc(c.id)}">
               <div class="tool-card-top">
                 <h3 class="tool-card-title">${esc(c.shortTitle)}</h3>
-                <button class="pin-btn ${pinned ? 'pinned' : ''}" data-pin="crit:${c.id}" title="${pinned ? 'เลิกปักหมุด' : 'ปักหมุด'}" aria-label="Pin">${pinned ? ICONS.pinFilled : ICONS.pin}</button>
+                <button class="pin-btn ${pinned ? 'pinned' : ''}" data-pin="crit:${esc(c.id)}" title="${pinned ? 'เลิกปักหมุด' : 'ปักหมุด'}" aria-label="Pin">${pinned ? ICONS.pinFilled : ICONS.pin}</button>
               </div>
               <p class="tool-card-sub">${esc(c.summary)}</p>
               <div class="tool-card-meta">
                 <span class="badge badge-primary">${esc(c.year)}</span>
                 <span class="badge badge-neutral">${c.type === 'diagnostic' ? 'Diagnostic' : 'Classification'}</span>
-                ${c.threshold ? `<span class="badge badge-teal">≥ ${c.threshold} pts</span>` : ''}
+                ${c.threshold !== undefined ? `<span class="badge badge-teal">≥ ${c.threshold} pts</span>` : ''}
+                ${c.isCustom ? `<span class="badge badge-purple">Custom</span>` : ''}
+                ${c.isPublishedCustom && !c.isCustom ? `<span class="badge badge-green">Published</span>` : ''}
               </div>
             </article>
           `;
@@ -69,6 +86,16 @@ export function renderCriteriaList(container, navigate) {
       </div>
     `}
   `;
+
+  container.querySelector('#btn-new-crit')?.addEventListener('click', () => navigate('criteria', 'new'));
+  container.querySelector('#btn-import-crit')?.addEventListener('click', () => {
+    openImportCriteriaModal(() => renderCriteriaList(container, navigate));
+  });
+  container.querySelector('#btn-export-custom')?.addEventListener('click', () => {
+    const exported = localCustom.map(criteriaToExportObject);
+    downloadJSONFile('custom_criteria.json', exported);
+    toast(`ส่งออกเกณฑ์ Custom ${exported.length} ชุดแล้ว`);
+  });
 
   container.querySelector('#crit-filter-input')?.addEventListener('input', e => {
     searchQuery = e.target.value;
@@ -101,7 +128,7 @@ export function renderCriteriaList(container, navigate) {
 }
 
 export function renderCriteriaDetail(container, critId, navigate) {
-  const crit = CRITERIA_LIST.find(c => c.id === critId);
+  const crit = getCriteriaById(critId);
   if (!crit) {
     renderCriteriaList(container, navigate);
     return;
@@ -160,6 +187,12 @@ export function renderCriteriaDetail(container, critId, navigate) {
     <div class="back-row">
       <button class="btn btn-ghost" id="btn-back-crit">${ICONS.back} กลับไปหน้ารายการเกณฑ์</button>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" id="btn-clone-crit" title="คัดลอกเป็นแม่แบบเพื่อสร้างเวอร์ชันใหม่">คัดลอกเป็นแม่แบบ</button>
+        ${crit.isCustom ? `
+          <button class="btn btn-secondary btn-sm" id="btn-edit-crit">แก้ไข</button>
+          <button class="btn btn-secondary btn-sm" id="btn-export-one">Export JSON</button>
+          <button class="btn btn-danger-ghost btn-sm" id="btn-delete-crit">ลบ</button>
+        ` : ''}
         <button class="btn btn-secondary btn-sm" id="btn-pin-crit">${pinned ? ICONS.pinFilled : ICONS.pin} ${pinned ? 'ปักหมุดแล้ว' : 'ปักหมุด'}</button>
         <button class="btn btn-secondary btn-sm" id="btn-reset-crit">${ICONS.reset} รีเซ็ต</button>
       </div>
@@ -171,6 +204,8 @@ export function renderCriteriaDetail(container, critId, navigate) {
           <span class="badge badge-primary">${esc(crit.disease)}</span>
           <span class="badge badge-neutral">${crit.year}</span>
           <span class="badge badge-neutral">${crit.type === 'diagnostic' ? 'Diagnostic Criteria' : 'Classification Criteria'}</span>
+          ${crit.isCustom ? `<span class="badge badge-purple">Custom Criteria</span>` : ''}
+          ${crit.isPublishedCustom && !crit.isCustom ? `<span class="badge badge-green">Published Update</span>` : ''}
         </div>
         <h1 class="page-title">${esc(crit.title)}</h1>
       </div>
@@ -302,6 +337,19 @@ export function renderCriteriaDetail(container, critId, navigate) {
 
   // Wire events
   container.querySelector('#btn-back-crit').addEventListener('click', () => navigate('criteria'));
+  container.querySelector('#btn-clone-crit')?.addEventListener('click', () => navigate('criteria', `clone:${crit.id}`));
+  container.querySelector('#btn-edit-crit')?.addEventListener('click', () => navigate('criteria', `edit:${crit.id}`));
+  container.querySelector('#btn-export-one')?.addEventListener('click', () => {
+    downloadJSONFile(`${crit.id}.json`, criteriaToExportObject(crit));
+    toast('ดาวน์โหลด JSON แล้ว');
+  });
+  container.querySelector('#btn-delete-crit')?.addEventListener('click', () => {
+    if (confirm(`ยืนยันการลบเกณฑ์ "${crit.shortTitle}" ออกจากเบราว์เซอร์นี้?`)) {
+      deleteCustomCriteria(crit.id);
+      toast('ลบเกณฑ์เรียบร้อยแล้ว');
+      navigate('criteria');
+    }
+  });
   container.querySelector('#btn-pin-crit').addEventListener('click', () => {
     const nowPinned = store.togglePin('crit:' + crit.id);
     toast(nowPinned ? 'ปักหมุดแล้ว' : 'เลิกปักหมุดแล้ว');

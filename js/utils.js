@@ -8,6 +8,7 @@ const STORAGE_KEYS = {
   history: 'rheumhub_history',
   cachedUpdates: 'rheumhub_live_updates_v1',
   schedule: 'rheumhub_schedule_v1',
+  customCriteria: 'rheumhub_custom_criteria_v1',
 };
 
 export function loadJSON(key, fallback) {
@@ -122,6 +123,12 @@ export const store = {
     last_auto_sync_status: 'waiting',
   }),
   setSchedule: (cfg) => saveJSON(STORAGE_KEYS.schedule, cfg),
+
+  getCustomCriteria: () => {
+    const data = loadJSON(STORAGE_KEYS.customCriteria, []);
+    return Array.isArray(data) ? data : [];
+  },
+  setCustomCriteria: (list) => saveJSON(STORAGE_KEYS.customCriteria, Array.isArray(list) ? list : []),
 };
 
 export function esc(str) {
