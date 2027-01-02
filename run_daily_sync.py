@@ -17,8 +17,9 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     cfg = server.load_settings()
     days = int(cfg.get("days_window", 30))
-    print(f"[{dt.datetime.now().isoformat(timespec='seconds')}] Syncing RheumHub updates (last {days} days)...")
-    res = server.load_or_refresh_updates(days=days, force=True)
+    limit = int(cfg.get("fetch_limit", 150))
+    print(f"[{dt.datetime.now().isoformat(timespec='seconds')}] Syncing RheumHub updates (last {days} days, limit {limit})...")
+    res = server.load_or_refresh_updates(days=days, limit=limit, force=True)
     count = len(res.get("items", []))
     status = "ok" if count > 0 else "empty"
     server.save_settings({

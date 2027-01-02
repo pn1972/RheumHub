@@ -5,6 +5,15 @@ on:
     # 00:00 UTC == 07:00 Asia/Bangkok every morning
     - cron: '0 0 * * *'
   workflow_dispatch:
+    inputs:
+      days:
+        description: 'Lookback window in days (e.g. 30, 90, 180)'
+        required: false
+        default: '30'
+      limit:
+        description: 'Max merged articles to keep (e.g. 150, 200, 300)'
+        required: false
+        default: '200'
 
 permissions:
   contents: write
@@ -21,8 +30,8 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Fetch latest PubMed / Europe PMC updates
-        run: python scripts/build_daily_feed.py 30
+      - name: Fetch latest PubMed & Europe PMC updates
+        run: python scripts/build_daily_feed.py "${{ github.event.inputs.days || '30' }}" "${{ github.event.inputs.limit || '200' }}"
 
       - name: Commit updated daily feed
         run: |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds data/daily_feed.json for static hosting (GitHub Pages / Netlify / Cloudflare / Firebase).
-Fetches fresh rheumatology articles and guidelines from PubMed E-utilities with Europe PMC fallback.
+Fetches and merges fresh rheumatology articles and guidelines from BOTH PubMed E-utilities and Europe PMC.
 Uses Python 3 stdlib only.
 """
 
@@ -19,37 +19,36 @@ OUT_FILE = ROOT_DIR / "data" / "daily_feed.json"
 
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-    source = "PubMed E-utilities (Daily Digest)"
-    items = []
-    errors = []
+    limit = int(sys.argv[2]) if len(sys.argv) > 2 else 200
+    print(f"Fetching combined updates (days={days}, limit={limit})...")
+    result = server.fetch_combined_updates(days=days, limit=limit)
+    items = result.get("items", [])
+    stats = result.get("stats", {})
+    errors = result.get("errors", [])
 
-    try:
-        items = server.fetch_pubmed_updates(days=days, retmax=30)
-    except Exception as exc:
-        errors.append(f"PubMed: {exc}")
-
-    if not items:
-        try:
-            items = server.fetch_europe_pmc_updates(days=days, page_size=25)
-            source = "Europe PMC (Daily Digest)"
-        except Exception as exc:
-            errors.append(f"EuropePMC: {exc}")
+    if errors:
+        print("Partial warnings:", errors)
 
     if not items:
-        print("Warning: No items fetched; keeping existing feed if present.", errors)
+        print("Warning: No items fetched; keeping existing feed if present.")
         if OUT_FILE.exists():
             return
-        items = []
 
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "source": source if items else "Unavailable",
+        "source": result.get("source", "PubMed + Europe PMC (Daily Digest)"),
         "days": days,
+        "limit": limit,
+        "stats": stats,
         "items": items,
     }
     OUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Wrote {len(items)} items to {OUT_FILE} ({source})")
+    print(
+        f"Wrote {len(items)} merged items to {OUT_FILE} "
+        f"(PubMed={stats.get('pubmedCount', 0)}/{stats.get('pubmedTotal', 0)}, "
+        f"EuropePMC={stats.get('europePmcCount', 0)}/{stats.get('europePmcTotal', 0)})"
+    )
 
 
 if __name__ == "__main__":

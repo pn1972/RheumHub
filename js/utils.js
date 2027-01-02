@@ -84,7 +84,34 @@ export const store = {
   },
 
   getCachedUpdates: () => loadJSON(STORAGE_KEYS.cachedUpdates, null),
-  setCachedUpdates: (payload) => saveJSON(STORAGE_KEYS.cachedUpdates, payload),
+  setCachedUpdates(payload) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.cachedUpdates, JSON.stringify(payload));
+    } catch {
+      // If quota exceeded on large 150–400 item syncs, store compact abstracts so sync still persists
+      try {
+        const compact = {
+          ...payload,
+          items: (payload.items || []).map(it => ({
+            ...it,
+            abstract: it.abstract ? String(it.abstract).slice(0, 700) : '',
+          })),
+        };
+        localStorage.setItem(STORAGE_KEYS.cachedUpdates, JSON.stringify(compact));
+      } catch {
+        // Last resort: drop abstracts from cache
+        try {
+          const minimal = {
+            ...payload,
+            items: (payload.items || []).slice(0, 250).map(({ abstract, ...rest }) => rest),
+          };
+          localStorage.setItem(STORAGE_KEYS.cachedUpdates, JSON.stringify(minimal));
+        } catch {
+          // ignore if storage unavailable
+        }
+      }
+    }
+  },
 
   getSchedule: () => loadJSON(STORAGE_KEYS.schedule, {
     auto_sync_enabled: true,

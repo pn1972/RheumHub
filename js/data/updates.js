@@ -8,6 +8,8 @@ export const UPDATE_TOPICS = [
   { id: 'SpA', label: 'SpA / PsA' },
   { id: 'Vasculitis', label: 'Vasculitis / PMR' },
   { id: 'SSc/ILD', label: 'SSc / CTD-ILD' },
+  { id: 'Gout', label: 'Gout / Crystal' },
+  { id: 'APS', label: 'APS' },
   { id: 'CAR-T', label: 'CAR-T / Novel' },
 ];
 
