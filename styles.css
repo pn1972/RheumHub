@@ -376,6 +376,22 @@ button {
 }
 .icon-pill-btn:hover { background: var(--bg-subtle); color: var(--text); }
 
+.install-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12.25px;
+  font-weight: 600;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.install-pill-btn:hover { background: var(--primary-hover); }
+.install-pill-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
 .icon-btn {
   width: 36px;
   height: 36px;

@@ -27,6 +27,10 @@
   ```
 - เปิดเบราว์เซอร์ไปที่ `http://localhost:8765`
 - คีย์ลัด: `Ctrl + K` เพื่อเปิด Quick Search จากหน้าใดก็ได้
+- **ติดตั้งเป็นแอป (PWA / Offline-Ready):** รองรับ `manifest.webmanifest` + Service Worker (`sw.js`) + ไอคอนครบทุกแพลตฟอร์ม
+  - **Android / Chrome / Edge (Windows & macOS):** กดปุ่ม **"ติดตั้งแอป"** บนแถบด้านบน หรือไอคอน Install ในแถบที่อยู่เบราว์เซอร์
+  - **iPhone / iPad (Safari):** กดปุ่ม **"ติดตั้งแอป"** หรือเมนู **Share → Add to Home Screen**
+  - ใช้งาน **19 เกณฑ์วินิจฉัย + 22 เครื่องคำนวณ + บทความที่แคชไว้** ได้แม้ไม่มีอินเทอร์เน็ต (รองรับทั้งบน GitHub Pages subpath และ `localhost`)
 
 ## Deploy แบบ Static Hosting (แนะนำ)
 โปรเจกต์นี้พร้อมขึ้น Static Hosting ได้ทันทีโดยไม่ต้อง build และ **ไม่มี 404 จาก `/api/*`** บนโดเมน static (`github.io`, `netlify.app`, `pages.dev`, `web.app`, `firebaseapp.com`, `vercel.app`):

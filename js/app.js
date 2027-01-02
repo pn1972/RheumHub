@@ -1,6 +1,6 @@
 import { getAllCriteria, getCriteriaById, loadRepoCustomCriteria } from './data/criteriaStore.js';
 import { CALCULATOR_LIST } from './data/calculators.js';
-import { store, esc, copyText, toast, formatDate, closeModal, ICONS } from './utils.js';
+import { store, esc, copyText, toast, formatDate, openModal, closeModal, ICONS } from './utils.js';
 import { renderCriteriaList, renderCriteriaDetail } from './views/criteriaView.js';
 import { renderCriteriaBuilder } from './views/criteriaBuilderView.js';
 import { renderCalculatorList, renderCalculatorDetail } from './views/calculatorView.js';
@@ -374,6 +374,8 @@ function renderSearchResults(q) {
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   store.setTheme(t);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#0e1626' : '#0f766e');
 }
 
 function init() {
@@ -450,6 +452,9 @@ function init() {
     if (currentView === 'saved') renderSavedView(document.getElementById('main-content'));
   });
 
+  // PWA Service Worker & Install Prompt
+  setupPWA();
+
   // Initial route
   const [v, p] = parseHash();
   navigate(v, p, false);
@@ -487,3 +492,102 @@ function init() {
 }
 
 init();
+
+function setupPWA() {
+  const installBtn = document.getElementById('btn-install-app');
+  let deferredPrompt = null;
+
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIosSafari = () => {
+    const ua = navigator.userAgent || '';
+    return /iphone|ipad|ipod/i.test(ua) && /safari/i.test(ua) && !/crios|fxios|edgios/i.test(ua);
+  };
+
+  if (installBtn && !isStandalone() && isIosSafari()) {
+    installBtn.classList.remove('hidden');
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn && !isStandalone()) {
+      installBtn.classList.remove('hidden');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBtn?.classList.add('hidden');
+    toast('ติดตั้ง RheumHub ลงเครื่องเรียบร้อยแล้ว');
+  });
+
+  installBtn?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
+        installBtn.classList.add('hidden');
+      }
+      deferredPrompt = null;
+      return;
+    }
+    if (isIosSafari()) {
+      openModal(
+        'ติดตั้ง RheumHub บน iPhone / iPad',
+        `
+          <p style="margin-top:0;">ทำตาม 3 ขั้นตอนสั้นๆ เพื่อเพิ่ม RheumHub ลงหน้าจอโฮม (ใช้งานแบบเต็มหน้าจอและออฟไลน์ได้):</p>
+          <ol style="padding-left:20px;line-height:1.9;margin:0;">
+            <li>กดปุ่ม <strong>Share</strong> (ไอคอนสี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างของ Safari</li>
+            <li>เลื่อนลงแล้วเลือก <strong>Add to Home Screen</strong> (เพิ่มไปยังหน้าจอโฮม)</li>
+            <li>กด <strong>Add</strong> ที่มุมขวาบน</li>
+          </ol>
+        `,
+        `<button class="btn btn-primary btn-sm" id="ios-install-ok">เข้าใจแล้ว</button>`
+      );
+      document.getElementById('ios-install-ok')?.addEventListener('click', closeModal);
+    }
+  });
+
+  // Update sync indicator on offline/online transitions
+  const updateOnline = () => {
+    const dot = document.querySelector('#sync-status .status-dot');
+    const lbl = document.getElementById('sync-status-text');
+    if (!dot || !lbl) return;
+    if (!navigator.onLine) {
+      dot.className = 'status-dot offline';
+      lbl.textContent = 'Offline mode (cached)';
+    }
+  };
+  window.addEventListener('offline', updateOnline);
+  window.addEventListener('online', () => {
+    const dot = document.querySelector('#sync-status .status-dot');
+    const lbl = document.getElementById('sync-status-text');
+    if (dot && lbl && lbl.textContent.includes('Offline')) {
+      dot.className = 'status-dot';
+      lbl.textContent = 'Online';
+    }
+  });
+
+  // Register Service Worker over HTTP/HTTPS (relative path works on GitHub Pages subpath!)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js', { scope: './' })
+        .then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                toast('มีเวอร์ชันใหม่ของ RheumHub พร้อมใช้งาน (รีเฟรชเพื่ออัปเดต)');
+              }
+            });
+          });
+        })
+        .catch(() => {
+          // ignore SW registration failure in restricted environments
+        });
+    });
+  }
+}
